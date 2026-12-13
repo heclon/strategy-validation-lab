@@ -10,20 +10,20 @@ Rules built on the same market are correlated, so ordinary corrections do not fi
 
 ## Planned scale
 
-1,000 rules over 100 assets and 10 years of daily bars, about 252 million rule and bar evaluations. Rules are compiled into one computation graph so shared pieces are computed once. Run records and results are stored in SQLite.
+1,000 rules over 100 assets and 10 years of daily bars, about 252 million rule and bar evaluations. A small rule language (rolling means, volatility, ranks, crossovers, thresholds) is parsed and checked so that no rule can read a future bar, then compiled into one computation graph so shared pieces are computed once. Markets are generated with fat tails and volatility clustering. Signals use data up to one bar close and fill at the next close, with fixed costs and slippage in basis points and no order book. Run records and results are stored in SQLite.
 
 ## Milestones
 
 | # | Milestone | Hours (estimate) |
 |---|---|---|
 | 1 | Seeded market generator with planted effects | 2 |
-| 2 | Rules, costs and the slow reference | 3 |
+| 2 | Rule language with parser and checks, costs and the slow reference | 4 |
 | 3 | Computation graph and fast evaluator | 5 |
 | 4 | Numeric accuracy checks against the reference | 3 |
 | 5 | Parallel runs with identical results | 3 |
 | 6 | Bootstrap reality check | 4 |
 | 7 | Stepwise false discovery control and the error and power study | 5 |
-| 8 | Benchmarks, result store and a small report page | 3 |
+| 8 | Benchmarks, result store and a small report page | 2 |
 
 ## Done when
 
