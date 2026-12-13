@@ -3,11 +3,12 @@
 Planned design. `lab/market.py`, `lab/rules.py`, `lab/stats.py` and `db/migrations` exist today.
 
 ```
-generator -> rule family -> backtest -> return streams -> bootstrap tests -> adjusted p values
+generator -> computation graph -> evaluator -> return streams -> bootstrap tests -> adjusted p values
                                                                   ^                |
-                                              parallel workers (fixed seeds)    PostgreSQL -> API -> dashboard
+                                              parallel workers (fixed seeds)    SQLite -> API -> report page
 ```
 
 - Every random draw comes from a seed that is stored, so any result can be replayed.
 - Rules in one experiment share the same resampled bars, which keeps their correlation.
-- Backend in Python with FastAPI, Pydantic and PostgreSQL. Dashboard in TypeScript with Vite and Playwright.
+- Python with numpy. Hot loops work on flat arrays with no database calls. SQLite stores run records and results, so no database server is needed. FastAPI serves a small report page.
+- A slow and simple reference checks every number from the fast engine.
